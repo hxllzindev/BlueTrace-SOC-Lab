@@ -1,0 +1,7 @@
+{
+  "Image": "C:\\Windows\\System32\\WindowsPowerShell\\v1.0\\powershell.exe",
+  "CommandLine": "powershell.exe -nop -w hidden -enc JAB0AGUAcwB0AA==",
+  "ParentImage": "C:\\Program Files\\Microsoft Office\\root\\Office16\\WINWORD.EXE",
+  "User": "LAB\\analyst",
+  "Computer": "WS-FIN-01"
+}

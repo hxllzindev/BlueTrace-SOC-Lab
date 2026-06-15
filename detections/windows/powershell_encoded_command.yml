@@ -1,0 +1,26 @@
+title: Suspicious Encoded PowerShell Command
+id: 6acbc5ef-2602-4f86-a6af-6dc30f1c83fb
+status: experimental
+description: Detects PowerShell launched with arguments commonly used for encoded commands.
+author: BlueTrace SOC Lab
+date: 2026-06-15
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  image:
+    Image|endswith:
+      - '\powershell.exe'
+      - '\pwsh.exe'
+  encoded_argument:
+    CommandLine|contains:
+      - ' -enc '
+      - ' -encodedcommand '
+      - ' -e '
+  condition: image and encoded_argument
+falsepositives:
+  - Approved administrative scripts using encoded configuration payloads
+level: high
+tags:
+  - attack.execution
+  - attack.t1059.001

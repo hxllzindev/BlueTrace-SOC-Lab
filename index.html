@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="BlueTrace SOC Lab - investigação defensiva, engenharia de detecção e resposta a incidentes.">
+  <title>BlueTrace // SOC Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#top" aria-label="BlueTrace início">
+      <span class="brand-mark">BT</span>
+      <span>BLUETRACE <b>//</b> SOC LAB</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#console">Console</a>
+      <a href="#incident">Incidente</a>
+      <a href="#detections">Detecções</a>
+      <a href="#response">Resposta</a>
+      <a href="https://github.com/" target="_blank" rel="noreferrer">GitHub ↗</a>
+    </nav>
+    <button class="menu-button" aria-label="Abrir menu" aria-expanded="false">MENU</button>
+  </header>
+
+  <main id="top">
+    <section class="hero section-grid">
+      <div class="hero-copy reveal">
+        <p class="eyebrow"><span class="pulse"></span> CASE FILE 001 · AMBIENTE CONTROLADO</p>
+        <h1>Do primeiro alerta<br>à <em>verdade operacional.</em></h1>
+        <p class="hero-intro">Uma investigação SOC documentada de ponta a ponta: telemetria, detecção, triagem, contenção e melhoria contínua.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#incident">Explorar investigação</a>
+          <a class="button ghost" href="docs/incident-report.md">Ler relatório técnico</a>
+        </div>
+      </div>
+
+      <aside class="terminal-card reveal" aria-label="Resumo do incidente">
+        <div class="terminal-head"><span></span><span></span><span></span><b>incident_summary.log</b></div>
+        <div class="terminal-body">
+          <p><i>CASE_ID</i><strong>BT-2026-001</strong></p>
+          <p><i>SEVERITY</i><strong class="critical">HIGH</strong></p>
+          <p><i>STATUS</i><strong class="contained">CONTAINED</strong></p>
+          <p><i>INITIAL_VECTOR</i><strong>PowerShell</strong></p>
+          <p><i>HOSTS_AFFECTED</i><strong>01 / 04</strong></p>
+          <p><i>MITRE_CHAIN</i><strong>T1059.001 → T1105</strong></p>
+          <div class="scan-line"></div>
+        </div>
+      </aside>
+
+      <div class="hero-footer reveal">
+        <span>SIEM / WAZUH</span><span>SYSMON</span><span>SIGMA</span><span>MITRE ATT&CK</span><span>PYTHON</span>
+      </div>
+    </section>
+
+    <section class="metrics" aria-label="Métricas do laboratório">
+      <article><small>MTTD</small><strong>04:32</strong><span>tempo até detecção</span></article>
+      <article><small>MTTR</small><strong>18:47</strong><span>tempo até contenção</span></article>
+      <article><small>COBERTURA</small><strong>08</strong><span>técnicas ATT&CK</span></article>
+      <article><small>FIDELIDADE</small><strong>96%</strong><span>após tuning</span></article>
+    </section>
+
+    <section class="console-section section-grid" id="console">
+      <div class="section-heading reveal">
+        <p class="eyebrow">00 / SOC CONSOLE</p>
+        <h2>Investigue o caso<br>como um analista.</h2>
+        <p>Filtre alertas, examine evidências e enriqueça indicadores sem sair do case.</p>
+      </div>
+      <div class="soc-console reveal">
+        <div class="console-toolbar">
+          <div class="console-status"><span class="pulse"></span> TELEMETRIA ONLINE</div>
+          <label class="search-field"><span>BUSCAR</span><input id="alert-search" type="search" placeholder="host, técnica ou regra" autocomplete="off"></label>
+          <div class="severity-filters" aria-label="Filtrar severidade">
+            <button class="filter-button active" data-severity="all">Todos</button>
+            <button class="filter-button" data-severity="high">High</button>
+            <button class="filter-button" data-severity="medium">Medium</button>
+          </div>
+        </div>
+        <div class="console-grid">
+          <div class="alert-list" id="alert-list" aria-live="polite"></div>
+          <aside class="alert-detail" id="alert-detail">
+            <p class="empty-state">Selecione um alerta para abrir a investigação.</p>
+          </aside>
+        </div>
+      </div>
+      <div class="tool-grid reveal">
+        <article class="ioc-workbench">
+          <div><p class="eyebrow">IOC WORKBENCH</p><h3>Classificação local</h3><p>Valide IP, domínio ou hash. Nenhum dado é enviado a terceiros.</p></div>
+          <form id="ioc-form"><label for="ioc-input">INDICADOR</label><div><input id="ioc-input" required placeholder="203.0.113.42"><button type="submit">Analisar</button></div></form>
+          <pre id="ioc-output" aria-live="polite">Aguardando indicador...</pre>
+        </article>
+        <article class="pipeline-card">
+          <p class="eyebrow">DETECTION PIPELINE</p>
+          <h3>5 / 5 testes aprovados</h3>
+          <div class="pipeline"><span class="done">INGEST</span><i></i><span class="done">NORMALIZE</span><i></i><span class="done">DETECT</span><i></i><span class="done">REPORT</span></div>
+          <p>Regras validadas contra eventos positivos e negativos antes da publicação.</p>
+          <a href="detections/test_detection.py">Ver test runner →</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="case-section section-grid" id="incident">
+      <div class="section-heading reveal">
+        <p class="eyebrow">01 / A INVESTIGAÇÃO</p>
+        <h2>Um alerta isolado.<br>Uma cadeia inteira revelada.</h2>
+        <p>O laboratório reproduz uma intrusão iniciada por PowerShell ofuscado, seguida por download de payload e persistência. Cada decisão é sustentada por evidência.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="timeline-item reveal active">
+          <time>09:14:08</time>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span>DETECÇÃO</span>
+            <h3>PowerShell com comando codificado</h3>
+            <p>Sysmon Event ID 1 registra processo filho de WINWORD com argumento <code>-enc</code>. Regra Sigma dispara severidade alta.</p>
+            <div class="evidence"><b>process.command_line</b><code>powershell.exe -nop -w hidden -enc JAB...</code></div>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <time>09:16:21</time>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span>ESCOPO</span>
+            <h3>Conexão externa identificada</h3>
+            <p>Evento de rede correlacionado aponta comunicação com infraestrutura não observada anteriormente.</p>
+            <div class="evidence"><b>destination.ip</b><code>203.0.113.42:443 · reputation: suspicious</code></div>
+          </div>
+        </article>
+        <article class="timeline-item reveal">
+          <time>09:22:55</time>
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <span>CONTENÇÃO</span>
+            <h3>Host isolado e IOC bloqueado</h3>
+            <p>Playbook executado após validação analítica. Demais ativos pesquisados sem sinais da mesma cadeia.</p>
+            <div class="evidence"><b>response.action</b><code>isolate_host · block_ioc · preserve_evidence</code></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="detections-section" id="detections">
+      <div class="section-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">02 / DETECTION ENGINEERING</p>
+          <h2>Detecções que explicam<br>por que dispararam.</h2>
+        </div>
+        <div class="detection-layout">
+          <div class="code-window reveal">
+            <div class="code-tabs"><span class="selected">sigma_rule.yml</span><span>test_event.json</span></div>
+            <pre><code><span class="muted">title:</span> Suspicious Encoded PowerShell
+<span class="muted">status:</span> experimental
+<span class="muted">logsource:</span>
+  <span class="key">category:</span> process_creation
+  <span class="key">product:</span> windows
+<span class="muted">detection:</span>
+  <span class="key">selection:</span>
+    Image|endswith: <span class="string">'\powershell.exe'</span>
+    CommandLine|contains:
+      - <span class="string">' -enc '</span>
+      - <span class="string">' -encodedcommand '</span>
+  <span class="key">condition:</span> selection
+<span class="muted">level:</span> high
+<span class="muted">tags:</span>
+  - attack.execution
+  - attack.t1059.001</code></pre>
+          </div>
+          <div class="detection-notes reveal">
+            <article><span>01</span><div><h3>Hipótese</h3><p>Documenta o comportamento adversário que queremos observar.</p></div></article>
+            <article><span>02</span><div><h3>Telemetria</h3><p>Identifica exatamente quais eventos sustentam a detecção.</p></div></article>
+            <article><span>03</span><div><h3>Validação</h3><p>Eventos positivos e negativos reduzem regressões e falsos alertas.</p></div></article>
+            <article><span>04</span><div><h3>Tuning</h3><p>Exceções exigem justificativa, proprietário e data de revisão.</p></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="attack-section section-grid">
+      <div class="section-heading reveal">
+        <p class="eyebrow">03 / COBERTURA ATT&CK</p>
+        <h2>Visibilidade medida,<br>não presumida.</h2>
+      </div>
+      <div class="attack-grid reveal">
+        <div class="tactic"><small>EXECUTION</small><strong>T1059.001</strong><span class="covered">PowerShell</span></div>
+        <div class="tactic"><small>PERSISTENCE</small><strong>T1053.005</strong><span class="covered">Scheduled Task</span></div>
+        <div class="tactic"><small>DEFENSE EVASION</small><strong>T1027</strong><span class="partial">Obfuscated Files</span></div>
+        <div class="tactic"><small>DISCOVERY</small><strong>T1082</strong><span class="covered">System Information</span></div>
+        <div class="tactic"><small>COMMAND & CONTROL</small><strong>T1105</strong><span class="covered">Ingress Transfer</span></div>
+        <div class="tactic gap"><small>CREDENTIAL ACCESS</small><strong>GAP-01</strong><span>Em desenvolvimento</span></div>
+      </div>
+      <div class="legend"><span><i class="green"></i>Coberto</span><span><i class="amber"></i>Parcial</span><span><i></i>Lacuna declarada</span></div>
+    </section>
+
+    <section class="response-section" id="response">
+      <div class="section-grid">
+        <div class="section-heading reveal">
+          <p class="eyebrow">04 / INCIDENT RESPONSE</p>
+          <h2>Da análise à ação,<br>sem perder o contexto.</h2>
+        </div>
+        <div class="response-cards">
+          <article class="reveal"><span>PLAYBOOK 01</span><h3>Triagem de PowerShell</h3><p>Validação, enriquecimento, escopo e critérios de escalonamento.</p><a href="playbooks/powershell-triage.md">Abrir playbook →</a></article>
+          <article class="featured reveal"><span>AUTOMAÇÃO</span><h3>IOC Enrichment</h3><p>Normalização e enriquecimento de IPs, domínios e hashes com saída estruturada.</p><a href="automation/enrich_ioc.py">Ver código →</a></article>
+          <article class="reveal"><span>CASE REPORT</span><h3>Relatório BT-2026-001</h3><p>Timeline, evidências, impacto, resposta e recomendações pós-incidente.</p><a href="docs/incident-report.md">Ler relatório →</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing section-grid reveal">
+      <p class="eyebrow">BLUE TEAM MINDSET</p>
+      <h2>Detectar é só o começo.</h2>
+      <p>O valor está em transformar sinais imperfeitos em decisões defensivas claras, repetíveis e mensuráveis.</p>
+      <a class="button primary" href="mailto:analista@example.com">Conversar sobre o projeto</a>
+    </section>
+  </main>
+
+  <footer><span>BLUETRACE SOC LAB</span><span>DESENVOLVIDO COMO PORTFÓLIO DEFENSIVO · 2026</span><a href="#top">VOLTAR AO TOPO ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>

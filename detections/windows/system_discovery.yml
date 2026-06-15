@@ -1,0 +1,25 @@
+title: Command Shell System Discovery
+id: 892d40a6-beb4-4836-914d-98a3a8ee7441
+status: experimental
+description: Detects common system discovery commands launched by a script interpreter.
+author: BlueTrace SOC Lab
+date: 2026-06-15
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  parent:
+    ParentImage|endswith:
+      - '\powershell.exe'
+      - '\cmd.exe'
+  command:
+    CommandLine|contains:
+      - 'systeminfo'
+      - 'whoami /all'
+  condition: parent and command
+falsepositives:
+  - Inventory and troubleshooting scripts
+level: medium
+tags:
+  - attack.discovery
+  - attack.t1082

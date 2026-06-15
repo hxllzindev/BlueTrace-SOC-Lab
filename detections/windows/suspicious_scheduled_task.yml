@@ -1,0 +1,23 @@
+title: Suspicious Scheduled Task Creation
+id: c8297d21-57c1-45a8-b8d2-d8a635e2bdbc
+status: experimental
+description: Detects scheduled tasks launching scripts from user-writable locations.
+author: BlueTrace SOC Lab
+date: 2026-06-15
+logsource:
+  category: process_creation
+  product: windows
+detection:
+  image:
+    Image|endswith: '\schtasks.exe'
+  action:
+    CommandLine|contains:
+      - ' /create '
+      - 'ProgramData'
+  condition: image and action
+falsepositives:
+  - Approved software deployment tooling
+level: medium
+tags:
+  - attack.persistence
+  - attack.t1053.005
