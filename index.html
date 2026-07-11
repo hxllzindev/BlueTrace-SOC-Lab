@@ -4,10 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="BlueTrace SOC Lab - investigação defensiva, engenharia de detecção e resposta a incidentes.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'">
   <title>BlueTrace // SOC Lab</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -73,7 +72,6 @@
       <div class="soc-console reveal">
         <div class="console-toolbar">
           <div class="console-status"><span class="pulse"></span> TELEMETRIA ONLINE</div>
-          <label class="search-field"><span>BUSCAR</span><input id="alert-search" type="search" placeholder="host, técnica ou regra" autocomplete="off"></label>
           <div class="severity-filters" aria-label="Filtrar severidade">
             <button class="filter-button active" data-severity="all">Todos</button>
             <button class="filter-button" data-severity="high">High</button>
@@ -89,8 +87,8 @@
       </div>
       <div class="tool-grid reveal">
         <article class="ioc-workbench">
-          <div><p class="eyebrow">IOC WORKBENCH</p><h3>Classificação local</h3><p>Valide IP, domínio ou hash. Nenhum dado é enviado a terceiros.</p></div>
-          <form id="ioc-form"><label for="ioc-input">INDICADOR</label><div><input id="ioc-input" required placeholder="203.0.113.42"><button type="submit">Analisar</button></div></form>
+          <div><p class="eyebrow">IOC WORKBENCH</p><h3>Classificação local</h3><p>Use apenas indicadores sintéticos. Nenhum valor é armazenado, repetido na tela ou enviado a terceiros.</p></div>
+          <div><button id="ioc-demo" type="button">Analisar exemplo sintetico</button></div>
           <pre id="ioc-output" aria-live="polite">Aguardando indicador...</pre>
         </article>
         <article class="pipeline-card">
@@ -118,7 +116,7 @@
             <span>DETECÇÃO</span>
             <h3>PowerShell com comando codificado</h3>
             <p>Sysmon Event ID 1 registra processo filho de WINWORD com argumento <code>-enc</code>. Regra Sigma dispara severidade alta.</p>
-            <div class="evidence"><b>process.command_line</b><code>powershell.exe -nop -w hidden -enc JAB...</code></div>
+            <div class="evidence"><b>process.signal</b><code>PADRAO_DE_SCRIPT_OFUSCADO · payload removido</code></div>
           </div>
         </article>
         <article class="timeline-item reveal">
@@ -128,7 +126,7 @@
             <span>ESCOPO</span>
             <h3>Conexão externa identificada</h3>
             <p>Evento de rede correlacionado aponta comunicação com infraestrutura não observada anteriormente.</p>
-            <div class="evidence"><b>destination.ip</b><code>203.0.113.42:443 · reputation: suspicious</code></div>
+            <div class="evidence"><b>destination.classification</b><code>DESTINO_SINTETICO · indicador removido</code></div>
           </div>
         </article>
         <article class="timeline-item reveal">
@@ -214,7 +212,7 @@
       <p class="eyebrow">BLUE TEAM MINDSET</p>
       <h2>Detectar é só o começo.</h2>
       <p>O valor está em transformar sinais imperfeitos em decisões defensivas claras, repetíveis e mensuráveis.</p>
-      <a class="button primary" href="mailto:analista@example.com">Conversar sobre o projeto</a>
+      <a class="button primary" href="#top">Revisar o laboratorio</a>
     </section>
   </main>
 
