@@ -33,9 +33,12 @@ Acesse `http://localhost:8000`.
 ```bash
 python3 detections/test_detection.py
 python3 automation/enrich_ioc.py 203.0.113.42 example.com
+python3 tests/frontend_security_test.py
 ```
 
 O console interativo permite filtrar alertas, abrir evidencias e classificar IOCs diretamente no navegador. Todo o dataset e sintetico e pode ser auditado em `data/alerts.json`.
+
+O frontend não carrega fontes, analytics ou scripts de terceiros; não usa `innerHTML` para alertas; omite o IOC digitado da saída e limpa o campo após a classificação. Nunca cole indicadores, nomes, hosts, contas ou evidências reais. Consulte [PRIVACY.md](PRIVACY.md), [SECURITY.md](SECURITY.md) e [SECURITY_AUDIT.md](SECURITY_AUDIT.md).
 
 ## Principios do projeto
 
